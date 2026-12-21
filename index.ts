@@ -1,0 +1,10 @@
+export type Mode = 'retail' | 'restaurant' | 'salon' | 'electronics' | 'wholesale';
+export type Business = { id: string; name: string; type: Mode; phone: string; currency: string };
+export type Product = { id: string; name: string; sku: string; cost: number; price: number; stock: number; reorder: number; track: boolean };
+export type Customer = { id: string; name: string; phone: string };
+export type Expense = { id: string; title: string; category: string; amount: number; date: string };
+export type SaleItem = { productId: string; name: string; qty: number; price: number; cost: number };
+export type Sale = { id: string; receipt: string; date: string; customerId: string | null; customer: string; items: SaleItem[]; total: number; paid: number; method: string; status: 'paid' | 'partial' | 'unpaid' | 'voided' };
+export type Data = { business: Business; products: Product[]; customers: Customer[]; sales: Sale[]; expenses: Expense[] };
+export type SellInput = { items: { productId: string; qty: number }[]; customerId: string | null; paid: number; method: string };
+export type NewProduct = { name: string; cost: number; price: number; stock: number | null; reorder: number };
